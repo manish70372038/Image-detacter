@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="wrapper">
+
+        <div class="header">
+            <div class="logo-pill">
+                <span class="dot"></span>
+                AI Powered
+            </div>
+            <h1>Object Detector</h1>
+            <p class="subtitle">Koi bhi image upload karo — AI objects detect karke boxes draw karega</p>
+        </div>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="uploadZone">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <div class="upload-icon-wrap">🎯</div>
+            <h3>Image yahan drop karo</h3>
+            <p>ya button dabao choose karne ke liye</p>
+            <button class="btn-upload"
+                onclick="document.getElementById('imageInput').click()">
+                📁 &nbsp;Image Choose Karo
+            </button>
+        </div>
+
+        <!-- Canvas Preview -->
+        <div class="preview-section" id="previewSection">
+            <div class="canvas-wrap">
+                <canvas id="detectionCanvas"></canvas>
+            </div>
+            <div class="preview-info">
+                <span class="file-name" id="fileName">image.jpg</span>
+                <button class="change-btn"
+                    onclick="document.getElementById('imageInput').click()">
+                    Change
+                </button>
+            </div>
+        </div>
+
+        <!-- Detect Button -->
+        <button class="btn-detect" id="detectBtn" onclick="detectObjects()">
+            🎯 &nbsp;Objects Detect Karo
+        </button>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner-wrap">
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+                <div class="spinner-dot"></div>
+            </div>
+            <p>AI image scan kar raha hai...</p>
+        </div>
+
+        <!-- Results -->
+        <div class="results-section" id="resultsSection">
+            <div class="results-header">
+                <span class="results-title">Detected Objects</span>
+                <span class="results-count" id="resultsCount">0 objects</span>
+            </div>
+            <div id="resultList"></div>
+        </div>
+
+    </div>
+
+    <script src="/static/canvas.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
